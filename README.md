@@ -2,7 +2,7 @@
 
 在A股做过、跑过、最后没赚到钱的策略，在这里留一份可复现的档案。和 [量化失败合集 quant-failure-archive](https://github.com/runningshark/quant-failure-archive)（加密货币为主）是同一套做法，这里只收A股。
 
-不写"经验总结"，只写能重跑的数字：原始声称是什么、用什么数据复核、扣完成本和样本外之后还剩多少。每一条都在**独立仓库**里，代码、数据下载脚本、验证脚本齐全，clone 下来就能自己跑一遍看我有没有骗人。（001–017 来自同一次事先登记的研究，共用一个仓库。）
+不写"经验总结"，只写能重跑的数字：原始声称是什么、用什么数据复核、扣完成本和样本外之后还剩多少。每一条都在**独立仓库**里，代码、数据下载脚本、验证脚本齐全，clone 下来就能自己跑一遍看我有没有骗人。（001–017、019–029 各来自一次事先登记的研究，每次研究共用一个仓库；018、027 是同一轮里待观察的，按规矩不公开。）
 
 ---
 
@@ -27,6 +27,16 @@
 | 015 | 春节红包行情：只在春节前 5 个交易日持有沪深300 | **确认失败（不显著）** | 择时超额 +1.19%/年（t = 1.60）；训练段 / 验证段 t 1.79 / 0.54；平移检验 p = 0.042 | [ashare_limit_tech_factor_calendar_failureprove · A15](https://github.com/runningshark/ashare_limit_tech_factor_calendar_failureprove/blob/master/reports/A15_spring_festival_pre_holiday.md) |
 | 016 | 节后开门红：长假前最后一天收盘买沪深300，节后第 3 天收盘卖 | **确认失败（验证段为负）** | 择时超额 +1.47%/年（t = 1.26）；训练段 / 验证段 t 1.87 / −0.30；平移检验 p = 0.046 | [ashare_limit_tech_factor_calendar_failureprove · A16](https://github.com/runningshark/ashare_limit_tech_factor_calendar_failureprove/blob/master/reports/A16_post_holiday_opening_rally.md) |
 | 017 | 沪深300 ETF 网格：底仓 50%，每涨 3% 减 10%、每跌 3% 加 10%，每年重设锚点 | **确认失败（为负）** | 对沪深300 回归的超额 −1.11%/年（t = −0.64）；训练段 / 验证段 t −0.00 / −1.05 | [ashare_limit_tech_factor_calendar_failureprove · A17](https://github.com/runningshark/ashare_limit_tech_factor_calendar_failureprove/blob/master/reports/A17_csi300_etf_grid.md) |
+| 019 | 中证500 调入抢跑：生效前一天（指数基金调仓日）之前第 8 个交易日收盘买调入股，调仓日收盘卖 | **确认失败（不显著）** | 每笔超出随手进场 +0.75%（t = 1.67）；训练段 / 验证段 t 0.09 / 2.86 | [ashare_index_split_lockup_resume_failureprove · B02](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B02_csi500_inclusion_front_run.md) |
+| 020 | 中证1000 调入抢跑：同上，换成中证1000（2015 年 12 月起） | **确认失败（不显著）** | 每笔超出随手进场 +0.62%（t = 0.95）；训练段 / 验证段 t −1.05 / 2.93 | [ashare_index_split_lockup_resume_failureprove · B03](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B03_csi1000_inclusion_front_run.md) |
+| 021 | 调出股反弹：沪深300、中证500、中证1000 的调出股，指数基金调仓日收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −0.78%（t = −4.20）；训练段 / 验证段 t −2.44 / −1.28 | [ashare_index_split_lockup_resume_failureprove · B04](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B04_index_deletion_rebound.md) |
+| 022 | 高送转抢权：每 10 股送转 3 股以上，除权日之前第 3 个交易日收盘买，股权登记日收盘卖 | **确认失败（为负）** | 每笔超出随手进场 −0.02%（t = −0.23）；训练段 / 验证段 t −0.39 / 0.16 | [ashare_index_split_lockup_resume_failureprove · B05](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B05_high_stock_dividend_pre_exright.md) |
+| 023 | 高送转填权：除权日收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −1.61%（t = −4.22）；训练段 / 验证段 t −5.40 / 0.38 | [ashare_index_split_lockup_resume_failureprove · B06](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B06_high_stock_dividend_post_exright.md) |
+| 024 | IPO 满 1 年解禁后接：上市满 365 天后的第一个交易日之后第 5 天收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −0.75%（t = −3.06）；训练段 / 验证段 t −1.97 / −2.34 | [ashare_index_split_lockup_resume_failureprove · B07](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B07_ipo_one_year_lockup_after.md) |
+| 025 | IPO 满 3 年解禁后接：同上，换成满 1095 天（控股股东的锁定期） | **确认失败（不显著）** | 每笔超出随手进场 +0.28%（t = 0.90）；训练段 / 验证段 t −1.09 / 1.71 | [ashare_index_split_lockup_resume_failureprove · B08](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B08_ipo_three_year_lockup_after.md) |
+| 026 | 长期停牌复牌：连续停牌至少 20 个交易日，复牌当天收盘买，持有 10 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −9.02%（t = −8.89）；训练段 / 验证段 t −9.64 / −3.04 | [ashare_index_split_lockup_resume_failureprove · B09](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B09_long_suspension_resumption.md) |
+| 028 | 季末回避：一直持有沪深300，只在 3、6、9、12 月的最后 5 个交易日空仓 | **确认失败（为负）** | 择时超额 −2.01%/年（t = −1.19）；训练段 / 验证段 t 0.19 / −1.84；平移检验 p = 0.888 | [ashare_index_split_lockup_resume_failureprove · B11](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B11_quarter_end_avoidance.md) |
+| 029 | 指数调样前回避：一直持有沪深300，只在每次调样生效前一天之前的 5 个交易日空仓 | **确认失败（为负）** | 择时超额 −0.11%/年（t = −0.12）；训练段 / 验证段 t 0.10 / −0.44；平移检验 p = 0.456 | [ashare_index_split_lockup_resume_failureprove · B12](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B12_pre_index_review_avoidance.md) |
 
 ---
 
