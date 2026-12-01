@@ -2,7 +2,7 @@
 
 在A股做过、跑过、最后没赚到钱的策略，在这里留一份可复现的档案。和 [量化失败合集 quant-failure-archive](https://github.com/runningshark/quant-failure-archive)（加密货币为主）是同一套做法，这里只收A股。
 
-不写"经验总结"，只写能重跑的数字：原始声称是什么、用什么数据复核、扣完成本和样本外之后还剩多少。每一条都在**独立仓库**里，代码、数据下载脚本、验证脚本齐全，clone 下来就能自己跑一遍看我有没有骗人。（001–017、019–029 各来自一次事先登记的研究，每次研究共用一个仓库；018、027 是同一轮里待观察的，按规矩不公开。）
+不写"经验总结"，只写能重跑的数字：原始声称是什么、用什么数据复核、扣完成本和样本外之后还剩多少。每一条都在**独立仓库**里，代码、数据下载脚本、验证脚本齐全，clone 下来就能自己跑一遍看我有没有骗人。（每一轮是一次事先登记的研究，共用一个仓库；表里跳过的编号是同一轮里通过或待观察的，按规矩不公开。）
 
 ---
 
@@ -37,6 +37,14 @@
 | 026 | 长期停牌复牌：连续停牌至少 20 个交易日，复牌当天收盘买，持有 10 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −9.02%（t = −8.89）；训练段 / 验证段 t −9.64 / −3.04 | [ashare_index_split_lockup_resume_failureprove · B09](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B09_long_suspension_resumption.md) |
 | 028 | 季末回避：一直持有沪深300，只在 3、6、9、12 月的最后 5 个交易日空仓 | **确认失败（为负）** | 择时超额 −2.01%/年（t = −1.19）；训练段 / 验证段 t 0.19 / −1.84；平移检验 p = 0.888 | [ashare_index_split_lockup_resume_failureprove · B11](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B11_quarter_end_avoidance.md) |
 | 029 | 指数调样前回避：一直持有沪深300，只在每次调样生效前一天之前的 5 个交易日空仓 | **确认失败（为负）** | 择时超额 −0.11%/年（t = −0.12）；训练段 / 验证段 t 0.10 / −0.44；平移检验 p = 0.456 | [ashare_index_split_lockup_resume_failureprove · B12](https://github.com/runningshark/ashare_index_split_lockup_resume_failureprove/blob/master/reports/B12_pre_index_review_avoidance.md) |
+| 030 | 次新股开板买入：新股上市后连续至少 3 个涨停，第一个没封住涨停的日子（开板日）收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −8.64%（t = −6.94）；训练段 / 验证段 t −3.70 / −8.97 | [ashare_ipo_dividend_expiry_season_failureprove · C01](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C01_ipo_open_board_buy.md) |
+| 031 | 注册制新股首日收盘买：科创板、2020-08-24 以后的创业板新股，上市当天收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −11.62%（t = −8.52）；训练段 / 验证段 t nan / −8.52 | [ashare_ipo_dividend_expiry_season_failureprove · C02](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C02_registration_ipo_day1_buy.md) |
+| 032 | 注册制新股第 5 天收盘买：同上，上市第 5 个交易日（最后一个不设涨跌幅的日子）收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −3.81%（t = −2.99）；训练段 / 验证段 t nan / −2.99 | [ashare_ipo_dividend_expiry_season_failureprove · C03](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C03_registration_ipo_day5_buy.md) |
+| 033 | 除息后买入：股息率 3%–20% 的现金分红，除息日收盘买，持有 20 个交易日 | **确认失败（显著为负）** | 每笔超出随手进场 −0.91%（t = −2.79）；训练段 / 验证段 t −2.24 / −1.69 | [ashare_ipo_dividend_expiry_season_failureprove · C04](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C04_post_ex_dividend_buy.md) |
+| 035 | 期指交割周回避：一直持有沪深300，只在每月第三个星期五所在的那一周空仓 | **确认失败（不显著）** | 择时超额 +2.40%/年（t = 1.17）；训练段 / 验证段 t 0.64 / 1.12；平移检验 p = 0.090 | [ashare_ipo_dividend_expiry_season_failureprove · C06](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C06_index_futures_expiry_week_avoid.md) |
+| 036 | 1 月小盘：只在 1 月持有中证1000，其余时间空仓 | **确认失败（为负）** | 择时超额 −3.80%/年（t = −1.69）；训练段 / 验证段 t −1.15 / −1.27；平移检验 p = 0.989 | [ashare_ipo_dividend_expiry_season_failureprove · C07](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C07_january_small_cap.md) |
+| 037 | 4 月回避小盘：一直持有中证1000，只在 4 月（年报季）空仓 | **确认失败（不显著）** | 择时超额 +1.07%/年（t = 0.58）；训练段 / 验证段 t 0.23 / 0.64；平移检验 p = 0.283 | [ashare_ipo_dividend_expiry_season_failureprove · C08](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C08_april_small_cap_avoid.md) |
+| 038 | 跨年行情：只在每年 12 月最后 10 个交易日持有中证1000 | **确认失败（为负）** | 择时超额 −1.49%/年（t = −1.50）；训练段 / 验证段 t −1.56 / −0.32；平移检验 p = 0.845 | [ashare_ipo_dividend_expiry_season_failureprove · C09](https://github.com/runningshark/ashare_ipo_dividend_expiry_season_failureprove/blob/master/reports/C09_year_end_rally.md) |
 
 ---
 
