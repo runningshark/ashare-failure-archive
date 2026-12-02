@@ -129,6 +129,9 @@
 | 128 | 回购预案：公司第一次公告回购方案，次日开盘买，持有 20 天 | **确认失败（为负）** | 每笔超出随手进场 −0.34%（t = −1.43）；训练段 / 验证段 t −2.30 / −0.59 | [ashare_preannounce_buyback_insider_failureprove · Q03](https://github.com/runningshark/ashare_preannounce_buyback_insider_failureprove/blob/master/reports/Q03_buyback_plan.md) |
 | 129 | 股东增持：重要股东或董监高增持公告，次日开盘买，持有 20 天 | **确认失败（显著为负）** | 每笔超出随手进场 −0.65%（t = −4.42）；训练段 / 验证段 t −3.51 / −2.81 | [ashare_preannounce_buyback_insider_failureprove · Q04](https://github.com/runningshark/ashare_preannounce_buyback_insider_failureprove/blob/master/reports/Q04_insider_buy.md) |
 | 130 | 大额减持完成后买入：股东减持占流通股 ≥ 1% 的公告，次日开盘买，持有 20 天 | **确认失败（显著为负）** | 每笔超出随手进场 −0.43%（t = −2.85）；训练段 / 验证段 t −3.38 / −0.62 | [ashare_preannounce_buyback_insider_failureprove · Q05](https://github.com/runningshark/ashare_preannounce_buyback_insider_failureprove/blob/master/reports/Q05_big_sell_done.md) |
+| 136 | 行业动量：每月买过去 6 个月涨得最多的 10% 个行业里的全部股票 | **确认失败（为负）** | 扣成本后超出等权全市场 −4.18%/年（t = −1.29）；训练段 / 验证段 t −1.46 / −0.56 | [ashare_industry_rotation_failureprove · S01](https://github.com/runningshark/ashare_industry_rotation_failureprove/blob/master/reports/S01_industry_momentum.md) |
+| 137 | 行业反转：每月买过去 1 个月跌得最多的 10% 个行业里的全部股票 | **确认失败（为负）** | 扣成本后超出等权全市场 −2.49%/年（t = −0.96）；训练段 / 验证段 t −0.31 / −1.03 | [ashare_industry_rotation_failureprove · S02](https://github.com/runningshark/ashare_industry_rotation_failureprove/blob/master/reports/S02_industry_reversal.md) |
+| 138 | 行业龙头：每月买每个行业里市值最大的 1 只 | **确认失败（为负）** | 扣成本后超出等权全市场 −4.12%/年（t = −1.30）；训练段 / 验证段 t −0.72 / −1.10 | [ashare_industry_rotation_failureprove · S03](https://github.com/runningshark/ashare_industry_rotation_failureprove/blob/master/reports/S03_industry_leader.md) |
 
 ---
 
