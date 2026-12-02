@@ -1,0 +1,4 @@
+东方财富数据中心和集思录快照（下载于 2026-12-02 UTC）：
+cblist.jsonl.gz  文件 1 个  行数 1068  解压后内容 SHA-256 1737492ab90253c5e966102d509c7ae17f70fe3e0c3f88f8fa184c6b131d25e3
+kzz.jsonl.gz  文件 1 个  行数 1163231  解压后内容 SHA-256 bb557ed10baf6a4502f1e87aacedbe1d42cc521f5dd1bc68ad19cbeb0c912b1b
+jsl_adj.jsonl.gz  文件 1 个  行数 547  解压后内容 SHA-256 cd117c6558c2f7ee531c200e9e1e4780d8ba32cab7af212d97983b3ef8d16c36
