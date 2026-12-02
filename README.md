@@ -141,6 +141,9 @@
 | 141 | 基金增持最多：每月买基金持股占流通股比例比上一期增加最多的 10% | **确认失败（为负）** | 扣成本后超出等权全市场 −1.57%/年（t = −0.64）；训练段 / 验证段 t −0.93 / 0.02 | [ashare_bonus_plan_fund_express_margin_failureprove · T03](https://github.com/runningshark/ashare_bonus_plan_fund_express_margin_failureprove/blob/master/reports/T03_fund_increase.md) |
 | 142 | 基金重仓：每月买基金合计持股占流通股比例最高的 10% | **确认失败（为负）** | 扣成本后超出等权全市场 −3.37%/年（t = −1.24）；训练段 / 验证段 t −1.03 / −0.72 | [ashare_bonus_plan_fund_express_margin_failureprove · T04](https://github.com/runningshark/ashare_bonus_plan_fund_express_margin_failureprove/blob/master/reports/T04_fund_crowded.md) |
 | 143 | 融资余额总量择时：全市场融资余额比 4 周前高就持有沪深300，否则空仓 | **确认失败（为负）** | 择时超额 −1.89%/年（t = −0.73）；训练段 / 验证段 t −0.21 / −0.84；平移检验 p = 0.733 | [ashare_bonus_plan_fund_express_margin_failureprove · T05](https://github.com/runningshark/ashare_bonus_plan_fund_express_margin_failureprove/blob/master/reports/T05_margin_total_timing.md) |
+| 144 | 美股隔夜择时：标普500 前一个交易日涨，A 股当天开盘买沪深300、收盘卖 | **确认失败（显著为负）** | 择时超额 −15.65%/年（t = −6.91）；训练段 / 验证段 t −3.76 / −6.57；平移检验 p = 0.816 | [ashare_ah_us_overnight_basis_smallcap_failureprove · U01](https://github.com/runningshark/ashare_ah_us_overnight_basis_smallcap_failureprove/blob/master/reports/U01_us_overnight_intraday.md) |
+| 145 | AH 溢价：每月在 AH 配对里买 A/H 价格比最低（A 股相对最便宜）的 20% | **确认失败（不显著）** | 扣成本后超出全部 AH 配对 A 股等权 +5.01%/年（t = 1.84）；训练段 / 验证段 t 1.46 / 1.12 | [ashare_ah_us_overnight_basis_smallcap_failureprove · U02](https://github.com/runningshark/ashare_ah_us_overnight_basis_smallcap_failureprove/blob/master/reports/U02_ah_discount.md) |
+| 146 | IC 贴水择时：中证500 期货年化贴水 ≥ 10% 时持有中证500，否则空仓 | **确认失败（显著为负）** | 择时超额 −6.53%/年（t = −2.05）；训练段 / 验证段 t −1.79 / −1.09；平移检验 p = 0.963 | [ashare_ah_us_overnight_basis_smallcap_failureprove · U03](https://github.com/runningshark/ashare_ah_us_overnight_basis_smallcap_failureprove/blob/master/reports/U03_ic_discount_timing.md) |
 
 ---
 
