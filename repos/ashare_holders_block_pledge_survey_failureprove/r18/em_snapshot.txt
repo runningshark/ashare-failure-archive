@@ -1,0 +1,5 @@
+东方财富数据中心快照（下载于 2026-12-02 UTC）：
+holdernum.jsonl.gz  文件 1 个  行数 451380  解压后内容 SHA-256 bc8f2816986abdf0b896b12f6c2523abd7c3a69dbb705b4767031c02e79d61b5
+block.jsonl.gz  文件 1 个  行数 682315  解压后内容 SHA-256 3be70cf8e82bbfbd747f381226498262ab5a991a543e68db6c641806c640548c
+pledge.jsonl.gz  文件 1 个  行数 1657790  解压后内容 SHA-256 92237c61dfec7833af4dc3d3f67d2a8aacb7a1721daca040ab82a974a98e0832
+survey.jsonl.gz  文件 1 个  行数 296756  解压后内容 SHA-256 4d6ed2b0688b53849e9addbec5718a77c5436c83250ee356db68dfbfb4f66d16
