@@ -15,8 +15,8 @@
 - 数据约 570 MB，不随仓库转发，`py verify.py` 第一次运行时自动下载固定版本并核对 SHA-256
 
 ```bash
-git clone https://github.com/runningshark/ashare_quantsplaybook_timing2_failureprove
-cd ashare_quantsplaybook_timing2_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_quantsplaybook_timing2_failureprove && cd repos/ashare_quantsplaybook_timing2_failureprove
 pip install numpy pandas
 py verify.py
 ```

@@ -45,8 +45,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_holders_block_pledge_survey_failureprove
-cd ashare_holders_block_pledge_survey_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_holders_block_pledge_survey_failureprove && cd repos/ashare_holders_block_pledge_survey_failureprove
 pip install numpy pandas
 py verify.py
 ```

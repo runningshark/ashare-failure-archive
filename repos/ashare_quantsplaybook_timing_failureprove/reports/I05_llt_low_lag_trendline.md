@@ -45,8 +45,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_quantsplaybook_timing_failureprove
-cd ashare_quantsplaybook_timing_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_quantsplaybook_timing_failureprove && cd repos/ashare_quantsplaybook_timing_failureprove
 pip install numpy pandas
 py verify.py
 ```

@@ -44,8 +44,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_bonus_plan_fund_express_margin_failureprove
-cd ashare_bonus_plan_fund_express_margin_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_bonus_plan_fund_express_margin_failureprove && cd repos/ashare_bonus_plan_fund_express_margin_failureprove
 pip install numpy pandas
 py verify.py
 ```

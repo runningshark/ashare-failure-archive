@@ -38,8 +38,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_tick_stock_panel_seeds_failureprove
-cd ashare_tick_stock_panel_seeds_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_tick_stock_panel_seeds_failureprove && cd repos/ashare_tick_stock_panel_seeds_failureprove
 pip install numpy pandas
 py verify.py
 ```

@@ -31,8 +31,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_margin_lockup_billboard_failureprove
-cd ashare_margin_lockup_billboard_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_margin_lockup_billboard_failureprove && cd repos/ashare_margin_lockup_billboard_failureprove
 pip install numpy pandas
 py verify.py
 ```

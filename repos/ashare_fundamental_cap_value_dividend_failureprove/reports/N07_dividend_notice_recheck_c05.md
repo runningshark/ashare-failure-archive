@@ -45,8 +45,8 @@
 ## 复现命令
 
 ```bash
-git clone https://github.com/runningshark/ashare_fundamental_cap_value_dividend_failureprove
-cd ashare_fundamental_cap_value_dividend_failureprove
+git clone --depth 1 --filter=blob:none --sparse https://github.com/runningshark/ashare-failure-archive
+cd ashare-failure-archive && git sparse-checkout set repos/ashare_fundamental_cap_value_dividend_failureprove && cd repos/ashare_fundamental_cap_value_dividend_failureprove
 pip install numpy pandas
 py verify.py
 ```
